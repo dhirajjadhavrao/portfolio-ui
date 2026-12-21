@@ -1,51 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
+    colors: {
+      paper: "#f2efe8",
+      ink: "#111111",
+      muted: "#5c5a55",
+      line: "#111111",
+      red: "#e63b1f",
+      green: "#1b4332",
+      yellow: "#ffd23f",
+      white: "#ffffff",
+      transparent: "transparent",
+    },
+    fontFamily: {
+      display: ["Anton", "Impact", "Arial Narrow", "sans-serif"],
+      sans: ["Inter", "system-ui", "sans-serif"],
+    },
     extend: {
-      colors: {
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
-        card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
-        },
-        border: 'var(--border)',
-        primary: {
-          DEFAULT: '#6366f1',
-          foreground: '#ffffff',
-          dark: '#4f46e5',
-        },
-        secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
-        },
-        muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
-        },
-        accent: {
-          DEFAULT: '#8b5cf6',
-          foreground: '#ffffff',
-        },
-        emerald: {
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669',
-        },
+      keyframes: {
+        marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } },
       },
-      fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-      },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
+      animation: { marquee: "marquee 28s linear infinite" },
     },
   },
   plugins: [],
-}
+};

@@ -1,64 +1,31 @@
-# 🌐 Dhiraj Jadhavrao — Developer Portfolio
+# Dhiraj Jadhavrao — personal site
 
-A responsive developer portfolio built with React 19, TypeScript, Vite, and Tailwind CSS.
+Magazine-style one-page portfolio. React 19 + TypeScript + Vite + Tailwind. No animation or icon libraries.
 
-🔗 **Live Portfolio UI**: [https://github.com/dhirajjadhavrao/portfolio-ui](https://github.com/dhirajjadhavrao/portfolio-ui)
+## Editing
 
----
+- **All copy** is in `src/data/profile.ts` — name, intro, clients, numbers, work tiles, experience, side projects, toolbox, writing, contact.
+- **Photo:** drop a portrait at `public/dhiraj.jpg` (portrait orientation, ~1200px tall). It replaces the green striped placeholder automatically. Change the path via `profile.photo` if needed.
+- **Resume:** `public/Dhiraj_Jadhavrao_Resume.pdf`.
+- **Colours / fonts:** `tailwind.config.js` (paper, ink, red, green, yellow; Anton + Inter).
 
-## ⚡ Tech Stack
-
-- **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool**: [Vite 8](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS 3](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Linter**: [Oxlint](https://oxc.rs/)
-
----
-
-## 🚀 Features
-
-- **Hero & Interactive Java Code Card**: Animated terminal/code card showcasing Java 21, Spring Boot microservices, and system metrics.
-- **Theme Switching**: Dark / Light mode toggle with persistent state.
-- **Work & Featured Projects**: Enterprise client projects matching high-concurrency architectures (BookaGroup for Lufthansa, Jocata BOBFL for Bank of Baroda, Rakuten Privacy, Catalog, and Price Navi).
-- **Things I've Built**: Open-source tools and platforms (RMC Cloud Platform, BhoomiSetu, GCP Migration Suite, wellfrog-os, habit-analytics-engine).
-- **Experience Timeline**: Engineering career milestones and enterprise leadership at Nagarro, Josh Software, and ThinkQuotient.
-- **Engineering Notes**: Original published technical blogs covering Mockito, C++ foundations, and Linux system administration.
-- **Local PDF Resume**: Direct resume download bundled in `public/`.
-
----
-
-## 🛠️ Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn / pnpm
-
-### Installation
+## Scripts
 
 ```bash
-# Clone the repository
-git clone git@github.com:dhirajjadhavrao/portfolio-ui.git
-
-# Navigate to project directory
-cd portfolio-ui
-
-# Install dependencies
 npm install
-```
-
-### Development Server
-
-```bash
-npm run dev
-```
-
-The application will be accessible at `http://localhost:5173`.
-
-### Production Build
-
-```bash
-npm run build
+npm run dev       # http://localhost:5173
+npm run build     # type-check + build to dist/
 npm run preview
+npm run lint
 ```
+
+## Files
+
+```
+src/App.tsx                 page order
+src/components/Hero.tsx     top bar, hero with photo, client marquee
+src/components/Sections.tsx work tiles, numbers, experience, side projects, toolbox, writing, contact, footer
+src/data/profile.ts         content
+```
+
+Static output in `dist/` deploys to Vercel, Netlify, GitHub Pages or any static host.

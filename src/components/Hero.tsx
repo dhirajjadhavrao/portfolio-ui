@@ -1,169 +1,83 @@
-import React from "react";
-import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "./Icons";
-import { PROFILE_DATA } from "../data/profile";
+import { useState } from "react";
+import { NAV, profile as p, YEAR } from "../data/profile";
 
-export const Hero: React.FC = () => {
+export function TopBar() {
   return (
-    <section id="home" className="pt-32 pb-16 md:pt-40 md:pb-20">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Availability Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-800/40 text-[12px] font-medium text-emerald-400 mb-8">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <span>{PROFILE_DATA.hero.statusBadge}</span>
-        </div>
+    <div className="rule border-t-0 border-b-2 px-5 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <a href="#top" className="kicker">
+          {p.first} {p.last}
+        </a>
+        <nav aria-label="Primary" className="order-3 flex w-full flex-wrap gap-x-5 gap-y-1 sm:order-none sm:w-auto">
+          {NAV.map((n) => (
+            <a key={n.id} href={`#${n.id}`} className="kicker hover:text-red">
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <span className="kicker text-muted">{p.city} — {YEAR}</span>
+      </div>
+    </div>
+  );
+}
 
-        {/* 2-Column Grid: Left Text, Right Code Card */}
-        <div className="grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column */}
-          <div className="md:col-span-7 space-y-6">
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.1]">
-              Building distributed systems
-              <br />
-              that scale.
-            </h1>
+function Photo() {
+  const [ok, setOk] = useState(true);
+  return (
+    <div className="relative min-h-[320px] overflow-hidden bg-green lg:min-h-0">
+      {ok ? (
+        <img src={p.photo} alt={`${p.first} ${p.last}`} className="absolute inset-0 h-full w-full object-cover" onError={() => setOk(false)} />
+      ) : (
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{ backgroundImage: "repeating-linear-gradient(45deg,#1b4332 0 18px,#2d6a4f 18px 36px)" }}
+        />
+      )}
+      <div className="absolute left-5 bottom-5 flex items-center gap-2 bg-paper px-4 py-2.5 text-[13px] font-semibold">
+        <span className="h-2 w-2 bg-red" />
+        {p.available}
+      </div>
+    </div>
+  );
+}
 
-            <p className="text-[15px] sm:text-base text-zinc-400 leading-relaxed max-w-lg">
-              Associate Staff Engineer specializing in{" "}
-              <span className="text-zinc-200 font-medium">Java 21, Spring Boot 3</span> and{" "}
-              <span className="text-zinc-200 font-medium">Microservices</span> — focused on scalable architecture, performance, and cloud-native experiences.
-            </p>
-
-            {/* CTAs Row */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-all shadow-sm"
-              >
-                <span>View my work</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-
-              <a
-                href={PROFILE_DATA.personal.resumePdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-all"
-              >
-                <span>View resume</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-
-              {/* Icon Buttons */}
-              <div className="flex items-center gap-2 pl-1">
-                <a
-                  href={PROFILE_DATA.personal.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors"
-                >
-                  <GithubIcon className="w-3.5 h-3.5" />
-                </a>
-
-                <a
-                  href={PROFILE_DATA.personal.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors"
-                >
-                  <LinkedinIcon className="w-3.5 h-3.5" />
-                </a>
-
-                <a
-                  href={`mailto:${PROFILE_DATA.personal.email}`}
-                  aria-label="Email"
-                  className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Code Card */}
-          <div className="md:col-span-5">
-            <div className="rounded-xl border border-zinc-800/80 bg-[#111113] p-4 font-mono text-[13px] shadow-2xl relative overflow-hidden">
-              {/* Header with 3 colored dots */}
-              <div className="flex items-center gap-1.5 mb-4 text-zinc-500 text-xs">
-                <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                <span className="ml-2 font-mono text-[11px] text-zinc-500">engineer.ts</span>
-              </div>
-
-              {/* Code lines exactly styled like screenshot */}
-              <div className="space-y-1 leading-relaxed text-zinc-300">
-                <div>
-                  <span className="text-purple-400">const</span>{" "}
-                  <span className="text-blue-400">engineer</span> = &#123;
-                </div>
-                <div className="pl-4">
-                  <span className="text-zinc-400">name:</span>{" "}
-                  <span className="text-emerald-400">"Dhiraj Jadhavrao"</span>,
-                </div>
-                <div className="pl-4">
-                  <span className="text-zinc-400">role:</span>{" "}
-                  <span className="text-emerald-400">"Associate Staff Engineer"</span>,
-                </div>
-                <div className="pl-4">
-                  <span className="text-zinc-400">stack:</span> [
-                  <span className="text-emerald-400">"Java 21"</span>,{" "}
-                  <span className="text-emerald-400">"Spring"</span>,
-                </div>
-                <div className="pl-14">
-                  <span className="text-emerald-400">"Cloud"</span>,{" "}
-                  <span className="text-emerald-400">"AI"</span>],
-                </div>
-                <div className="pl-4">
-                  <span className="text-zinc-400">yoe:</span>{" "}
-                  <span className="text-amber-400">6.6</span>,
-                </div>
-                <div className="pl-4">
-                  <span className="text-zinc-400">location:</span>{" "}
-                  <span className="text-emerald-400">"Pune, IN"</span>,
-                </div>
-                <div>&#125;;</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 4 Stats Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-zinc-800/60">
-          <div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">6.6+</div>
-            <div className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">
-              Years Experience
-            </div>
-          </div>
-
-          <div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">15+</div>
-            <div className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">
-              Microservices Modernized
-            </div>
-          </div>
-
-          <div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">SPRING & CLOUD</div>
-            <div className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">
-              Primary Stack
-            </div>
-          </div>
-
-          <div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight">AI</div>
-            <div className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mt-1">
-              Exploring the Future
-            </div>
-          </div>
+export function Hero() {
+  return (
+    <section id="top" className="grid lg:min-h-[640px] lg:grid-cols-[1.15fr_1fr]">
+      <div className="px-5 py-10 sm:px-8 sm:py-14 lg:pr-12">
+        <h1 className="display text-[clamp(72px,16vw,176px)]">
+          {p.first}
+          <br />
+          {p.last.slice(0, 5)}
+          <span className="text-red">{p.last.slice(5, 6)}</span>
+          {p.last.slice(6)}
+        </h1>
+        <p className="mt-8 max-w-[440px] text-[17px] leading-relaxed sm:text-lg">{p.intro}</p>
+        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[14px] font-semibold">
+          <a className="link" href={`mailto:${p.email}`}>{p.email}</a>
+          <a className="link" href={p.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a className="link" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a className="link" href={p.resume} target="_blank" rel="noopener noreferrer">Resume ↗</a>
         </div>
       </div>
+      <Photo />
     </section>
   );
-};
+}
+
+export function Marquee() {
+  const items = [...p.clients, ...p.clients];
+  return (
+    <div className="overflow-hidden border-y-2 border-ink bg-ink py-3 text-paper" aria-label="Clients and employers">
+      <div className="flex w-max animate-marquee">
+        {items.map((c, i) => (
+          <span key={i} className="display flex items-center gap-10 pr-10 text-[clamp(28px,4vw,44px)]">
+            {c}
+            <span className="text-red" aria-hidden>✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
