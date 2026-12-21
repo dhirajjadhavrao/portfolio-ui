@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import { profile as p } from "../data/profile";
-
-const YEAR = new Date().getFullYear();
+import { profile as p, YEAR } from "../data/profile";
 
 function Head({ num, title, aside }: { num: string; title: string; aside?: ReactNode }) {
   return (
@@ -159,9 +157,9 @@ export function Contact() {
   return (
     <section id="contact" className="bg-red px-5 py-16 text-paper sm:px-8 sm:py-24">
       <div className="kicker">{p.available}</div>
-      <a href={`mailto:${p.email}`} className="display mt-4 block text-[clamp(56px,11vw,160px)] hover:text-ink">
-        Let's talk →
-      </a>
+      <h2 className="display mt-4 text-[clamp(56px,11vw,160px)]">
+        <a href={`mailto:${p.email}`} className="hover:text-ink">Let's talk →</a>
+      </h2>
       <div className="mt-10 flex flex-wrap items-baseline justify-between gap-6 border-t-2 border-paper pt-6 text-[15px] font-semibold">
         <a className="link decoration-paper" href={`mailto:${p.email}`}>{p.email}</a>
         <span className="kicker">{p.openTo}</span>

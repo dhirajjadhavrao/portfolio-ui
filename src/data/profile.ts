@@ -1,7 +1,8 @@
+export const YEAR = new Date().getFullYear();
+
 export const profile = {
   first: "Dhiraj",
   last: "Jadhavrao",
-  role: "Associate Staff Engineer, Nagarro",
   city: "Pune, India",
   email: "jadhavraodhiraj@gmail.com",
   github: "https://github.com/dhirajjadhavrao",
@@ -10,7 +11,13 @@ export const profile = {
   /** Drop a photo at public/dhiraj.jpg and it appears automatically. */
   photo: "/dhiraj.jpg",
 
-  tagline: "Backend · Java · Kubernetes",
+  /** Used by vite.config.ts to fill the <title> and meta tags in index.html. */
+  seo: {
+    title: "Dhiraj Jadhavrao — Backend Engineer",
+    description: "Associate Staff Engineer at Nagarro. Java, Spring Boot and Kubernetes services for Lufthansa, Bank of Baroda and Rakuten.",
+    ogDescription: "Java · Spring Boot · Kubernetes. Six years of production backends for airlines, banks and e-commerce.",
+  },
+
   intro:
     "I design the Spring Boot services behind flight bookings, credit cards and e-commerce — and keep them up when traffic spikes. Six years in production, currently leading a team of four.",
   available: "Open to senior & staff backend roles",

@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { NAV, profile as p } from "../data/profile";
-
-const YEAR = new Date().getFullYear();
+import { NAV, profile as p, YEAR } from "../data/profile";
 
 export function TopBar() {
   return (
