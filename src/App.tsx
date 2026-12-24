@@ -16,7 +16,7 @@ export const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const saved = localStorage.getItem("theme");
     if (saved) return saved === "dark";
-    return true; // Default dark mode to match reference site aesthetic
+    return false; // Editorial warm alabaster paper default
   });
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export const App: React.FC = () => {
   }, [darkMode]);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans transition-colors duration-250">
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
       <main className="flex-1">
         <Hero />

@@ -1,126 +1,116 @@
-import React from "react";
-import { ArrowUpRight, ShieldCheck, Cpu, MapPin, Cloud, Server } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { PROFILE_DATA } from "../data/profile";
 
+const FILTERS = ["All", "Enterprise Platform", "Full Stack App", "Cloud Infra", "Personal OS", "Analytics Tool"];
+
 export const SideProjects: React.FC = () => {
-  const getProjectIcon = (id: string) => {
-    switch (id) {
-      case "rmc-platform":
-        return <Server className="w-4 h-4 text-purple-400" />;
-      case "bhoomisetu":
-        return <MapPin className="w-4 h-4 text-indigo-400" />;
-      case "gcp-migration":
-        return <Cloud className="w-4 h-4 text-sky-400" />;
-      case "wellfrog":
-        return <ShieldCheck className="w-4 h-4 text-orange-400" />;
-      case "habit-tracker":
-        return <Cpu className="w-4 h-4 text-emerald-400" />;
-      default:
-        return <Cpu className="w-4 h-4 text-indigo-400" />;
-    }
-  };
+  const [filter, setFilter] = useState<string>("All");
+
+  const visibleProjects =
+    filter === "All"
+      ? PROFILE_DATA.sideProjects
+      : PROFILE_DATA.sideProjects.filter((p) => p.badge === filter);
 
   return (
-    <section className="py-16 md:py-20 border-t border-zinc-800/60">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
-        <div className="space-y-2 mb-10">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
-            Personal Work
+    <section id="systems" className="section-band bg-surface/50">
+      <div className="editorial-container">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p className="kicker">04 — Independent Systems</p>
+            <h2 className="section-heading mt-3">
+              Things I’ve architected.
+            </h2>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Things I've Built
-          </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 font-normal">
-            Open-source tools and platforms built to solve real engineering bottlenecks.
-          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {FILTERS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setFilter(item)}
+                className={`px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] border transition-colors ${
+                  filter === item
+                    ? "bg-ink text-canvas border-ink"
+                    : "border-rule text-ink-secondary hover:border-rule-strong hover:text-ink bg-surface"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* 2-Column Grid */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {PROFILE_DATA.sideProjects.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-xl bg-[#111113] border border-zinc-800/80 p-6 flex flex-col justify-between hover:border-zinc-700 transition-all"
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-rule">
+          {visibleProjects.map((project, idx) => (
+            <article
+              key={project.id}
+              className={`border-r border-b border-rule bg-canvas p-7 md:p-9 flex flex-col justify-between transition-colors hover:bg-surface ${
+                visibleProjects.length === 1 || (idx === visibleProjects.length - 1 && visibleProjects.length % 2 === 1)
+                  ? "md:col-span-2"
+                  : ""
+              }`}
             >
-              <div className="space-y-4">
-                {/* Header with Icon, Name, Badge */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
-                      {getProjectIcon(item.id)}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-base text-zinc-100">{item.name}</h3>
-                      <p className="text-[11px] text-zinc-500">{item.subtitle}</p>
-                    </div>
-                  </div>
-
-                  <span
-                    className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border shrink-0"
-                    style={{
-                      backgroundColor: `${item.badgeColor}15`,
-                      color: item.badgeColor,
-                      borderColor: `${item.badgeColor}40`,
-                    }}
-                  >
-                    {item.badge}
+              <div>
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
+                    {project.badge}
                   </span>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted hover:text-ink transition-colors"
+                      aria-label={`View ${project.name} on GitHub`}
+                    >
+                      Source
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
 
-                {/* Description */}
-                <p className="text-xs text-zinc-400 leading-relaxed">
-                  {item.description}
+                <h3 className="mt-4 font-serif text-[2rem] leading-[1.08] tracking-[-0.015em] text-ink">
+                  {project.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-ink-muted">
+                  {project.subtitle}
                 </p>
 
-                {/* Problem Solved Box */}
-                <div className="p-3 rounded-lg bg-[#151518] border border-zinc-800/80 space-y-1">
-                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">
-                    Problem Solved
-                  </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
-                    {item.problem}
+                <p className="mt-5 text-[14.5px] leading-[1.68] text-ink-secondary">
+                  {project.description}
+                </p>
+
+                <div className="mt-5 pl-4 border-l-2 border-accent/60">
+                  <p className="kicker mb-1">Problem Solved</p>
+                  <p className="text-[13.5px] leading-[1.6] text-ink-secondary">
+                    {project.problem}
                   </p>
                 </div>
+              </div>
 
-                {/* Highlights pills */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-900 border border-zinc-800 text-zinc-300"
-                    >
-                      {h}
-                    </span>
+              <div className="mt-7 pt-5 border-t border-rule">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] text-ink-secondary mb-5">
+                  {project.highlights.map((h) => (
+                    <li key={h} className="flex items-center gap-2">
+                      <span className="w-1 h-1 bg-accent shrink-0" aria-hidden="true" />
+                      <span>{h}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                {/* Tech Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.tech.map((t) => (
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                  {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#161619] text-zinc-500"
+                      className="font-mono text-[11px] text-ink-muted"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
               </div>
-
-              {/* Footer link */}
-              <div className="pt-4 mt-5 border-t border-zinc-800/60 flex items-center gap-4 text-xs">
-                <a
-                  href={item.github || PROFILE_DATA.personal.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors"
-                >
-                  <span>View on GitHub</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

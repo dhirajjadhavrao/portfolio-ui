@@ -1,140 +1,103 @@
-import React from "react";
+import React, { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { PROFILE_DATA } from "../data/profile";
 
 export const Projects: React.FC = () => {
-  const projects = [
-    {
-      id: "book-a-group",
-      title: "BookaGroup",
-      subtitle: "Flight Booking tool for Lufthansa Airlines",
-      desc: "This project is a Flight Booking tool for Lufthansa Airlines.",
-      tech: ["Java", "Spring MVC", "PostgresSQL", "Spring Boot", "JSP"],
-      lineColor: "bg-indigo-500",
-    },
-    {
-      id: "jocata-bobfl",
-      title: "Jocata BOBFL - Credit Card",
-      subtitle: "Credit card applications management project for Bank Of Baroda",
-      desc: "This project is a Credit card applications management project for Bank Of Baroda.",
-      tech: ["Java", "Spring Boot", "PostgresSQL", "Postman", "Kubernates", "Angular"],
-      lineColor: "bg-pink-500",
-    },
-    {
-      id: "rakuten-privacy",
-      title: "Rakuten Privacy Platform",
-      subtitle: "CCPA compliance requirements mediator",
-      desc: "This project acts as a mediator for Rakuten's businesses and data processors for satisfying CCPA compliance requirements.",
-      tech: ["Java", "Spring Boot", "Postman", "PostgresSQL", "Kubernates", "Junit", "Mockito", "React"],
-      lineColor: "bg-emerald-500",
-    },
-    {
-      id: "rakuten-catalog",
-      title: "Rakuten Catalog Platform",
-      subtitle: "GCS bucket automated file comparison and cloud storage",
-      desc: "Monitor (Schedule) the GCS bucket. On bucket updates fetch newly created Blob (into *.json.gz format). Also, check for the Blob with the same name in the GCS bucket which contains old data into the same *.json.gz. Fetch both Blob and after applying comparing logic create/generate new files in TXT, XML format and store this final data into *.json.gz format on the cloud.",
-      tech: ["Java", "Spring Boot", "PostgresSQL", "Google cloud", "Junit", "Mockito", "React"],
-      lineColor: "bg-orange-500",
-    },
-    {
-      id: "rakuten-price-navi",
-      title: "Rakuten Price Navi Platform",
-      subtitle: "Development of Price Navi in DAPI framework using Java",
-      desc: "Development of the existing Price Navi application (written in PHP), in the DAPI framework, using Java.",
-      tech: ["Java 8", "Play framework", "DAPI framework", "Junit", "Mockito", "React"],
-      lineColor: "bg-blue-500",
-    },
-  ];
+  const [expandedId, setExpandedId] = useState<string>(PROFILE_DATA.featuredProjects[0].id);
 
   return (
-    <section id="projects" className="py-16 md:py-20 border-t border-zinc-800/60">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Header matching screenshot */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-2">
-          <div className="space-y-2">
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
-              WORK
-            </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-white">
-              Featured Projects
+    <section id="projects" className="section-band">
+      <div className="editorial-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
+          <div className="lg:col-span-7">
+            <p className="kicker">03 — Selected Enterprise Work</p>
+            <h2 className="section-heading mt-3">
+              Production systems shipped for global brands.
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-zinc-500 font-normal">
-            Professional work at product companies.
-          </p>
+          <div className="lg:col-span-5 lg:text-right">
+            <p className="text-sm text-ink-secondary max-w-[42ch] lg:ml-auto">
+              Select any engagement below to inspect its architectural summary, domain focus, and core stack.
+            </p>
+          </div>
         </div>
 
-        {/* 3 Columns Top Row, 2 Columns Bottom Row */}
-        <div className="space-y-6">
-          {/* Row 1 (3 items) */}
-          <div className="grid md:grid-cols-3 gap-6">
-            {projects.slice(0, 3).map((item) => (
-              <div
-                key={item.id}
-                className="rounded-xl bg-[#111113] border border-zinc-800/80 p-6 flex flex-col justify-between hover:border-zinc-700 transition-all"
-              >
-                <div>
-                  {/* Colored top accent line inside card padding */}
-                  <div className={`h-[2px] w-full ${item.lineColor} rounded-full mb-6 opacity-90`} />
+        <div className="border-t border-rule-strong divide-y divide-rule">
+          {PROFILE_DATA.featuredProjects.map((project, index) => {
+            const isExpanded = expandedId === project.id;
+            const num = String(index + 1).padStart(2, "0");
 
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-base text-zinc-100">{item.title}</h3>
-                    <p className="text-xs text-zinc-500">{item.subtitle}</p>
+            return (
+              <article key={project.id} className="transition-colors">
+                <button
+                  id={`project-toggle-${project.id}`}
+                  type="button"
+                  onClick={() => setExpandedId(isExpanded ? "" : project.id)}
+                  aria-expanded={isExpanded}
+                  className="w-full text-left py-7 md:py-8 grid grid-cols-12 gap-4 items-center group hover:bg-surface/70 -mx-3 px-3 transition-colors"
+                >
+                  <span className="col-span-2 sm:col-span-1 font-serif text-[1.6rem] sm:text-[1.9rem] leading-none text-ink-muted group-hover:text-accent transition-colors tabular-nums-strict">
+                    {num}
+                  </span>
+
+                  <div className="col-span-8 sm:col-span-7 md:col-span-6">
+                    <h3 className="text-[1.2rem] sm:text-[1.45rem] font-semibold tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">
+                      {project.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-ink-secondary">
+                      {project.subtitle}
+                    </p>
                   </div>
 
-                  <p className="text-xs sm:text-[13px] text-zinc-400 leading-relaxed mt-4">
-                    {item.desc}
-                  </p>
-                </div>
-
-                {/* Tech Pills */}
-                <div className="flex flex-wrap gap-1.5 pt-6 mt-4">
-                  {item.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-1 rounded bg-[#161619] border border-zinc-800 text-zinc-400 text-[11px] font-mono"
-                    >
-                      {t}
+                  <div className="hidden md:block md:col-span-4 text-right">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted border border-rule px-2.5 py-1 bg-surface">
+                      {project.highlight}
                     </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Row 2 (2 items) */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.slice(3, 5).map((item) => (
-              <div
-                key={item.id}
-                className="rounded-xl bg-[#111113] border border-zinc-800/80 p-6 flex flex-col justify-between hover:border-zinc-700 transition-all"
-              >
-                <div>
-                  {/* Colored top accent line inside card padding */}
-                  <div className={`h-[2px] w-full ${item.lineColor} rounded-full mb-6 opacity-90`} />
-
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-base text-zinc-100">{item.title}</h3>
-                    <p className="text-xs text-zinc-500">{item.subtitle}</p>
                   </div>
 
-                  <p className="text-xs sm:text-[13px] text-zinc-400 leading-relaxed mt-4">
-                    {item.desc}
-                  </p>
-                </div>
+                  <div className="col-span-2 sm:col-span-4 md:col-span-1 flex justify-end text-ink-muted group-hover:text-ink">
+                    {isExpanded ? (
+                      <ChevronUp className="w-5 h-5" />
+                    ) : (
+                      <ChevronDown className="w-5 h-5" />
+                    )}
+                  </div>
+                </button>
 
-                {/* Tech Pills */}
-                <div className="flex flex-wrap gap-1.5 pt-6 mt-4">
-                  {item.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-2.5 py-1 rounded bg-[#161619] border border-zinc-800 text-zinc-400 text-[11px] font-mono"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+                {isExpanded && (
+                  <div className="pb-9 pt-2 grid grid-cols-12 gap-4 animate-fade-in">
+                    <div className="hidden sm:block sm:col-span-1" />
+                    <div className="col-span-12 sm:col-span-11 grid grid-cols-1 lg:grid-cols-12 gap-8 pt-5 border-t border-rule/70">
+                      <div className="lg:col-span-7">
+                        <p className="kicker mb-2">Overview</p>
+                        <p className="text-[15px] leading-[1.72] text-ink-secondary max-w-[62ch]">
+                          {project.desc}
+                        </p>
+                        {project.metrics && (
+                          <p className="mt-4 font-mono text-[12px] text-accent">
+                            {project.metrics}
+                          </p>
+                        )}
+                      </div>
+                      <div className="lg:col-span-5">
+                        <p className="kicker mb-3">Technology Stack</p>
+                        <div className="flex flex-wrap gap-2">
+                          {project.tech.map((item) => (
+                            <span
+                              key={item}
+                              className="font-mono text-[11.5px] px-2.5 py-1 bg-subtle text-ink border border-rule"
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

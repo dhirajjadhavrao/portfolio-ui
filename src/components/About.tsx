@@ -1,114 +1,67 @@
 import React from "react";
+import { GraduationCap, MapPin, Briefcase } from "lucide-react";
+import { PROFILE_DATA } from "../data/profile";
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-16 md:py-20 border-t border-zinc-800/60">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Label & Heading */}
-        <div className="space-y-2 mb-8">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
-            About
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            I build backend systems that teams can trust.
-          </h2>
-        </div>
-
-        {/* 2-Column Grid */}
-        <div className="grid md:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Narrative paragraphs */}
-          <div className="md:col-span-7 space-y-4 text-[15px] leading-relaxed text-zinc-400">
-            <p>
-              I'm an Associate Staff Engineer with{" "}
-              <span className="text-zinc-200 font-medium">6.6+ years</span> of experience building
-              scalable, high-performance distributed systems. My work sits at the intersection of
-              clean architecture and rock-solid reliability — where performance is measured,
-              components are decoupled, and architectures are made to last.
-            </p>
-            <p>
-              Over my career, I've led delivery teams, spearheaded cloud migrations of business-critical
-              modules to <span className="text-zinc-200 font-medium">Google Kubernetes Engine (GKE)</span>, and
-              architected multi-tenant cloud platforms. I care deeply about{" "}
-              <span className="text-zinc-200 font-medium">clean system design</span>, reducing latency, and
-              eliminating production bottlenecks before they reach users.
-            </p>
-            <p>
-              Beyond client platforms, I build{" "}
-              <span className="text-zinc-200 font-medium">developer tools & standalone engines</span>{" "}
-              — including lightweight personal financial OSs and analytical tracking systems. I'm
-              continuously expanding into modern Java 21 virtual threads, Spring Boot 3, and
-              AI-assisted development tooling.
-            </p>
-          </div>
-
-          {/* Right Column: Career & Education Cards */}
-          <div className="md:col-span-5 space-y-4">
-            {/* Career Card */}
-            <div className="p-4 rounded-xl bg-[#111113] border border-zinc-800/80 space-y-3">
-              <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
-                Career
+    <section id="about" className="section-band">
+      <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        {/* Left Sticky Section Rail */}
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-24">
+            <p className="kicker">01 — Profile</p>
+            <h2 className="section-heading mt-3">
+              {PROFILE_DATA.about.heading}
+            </h2>
+            <div className="mt-8 space-y-3 border-t border-rule pt-6 text-sm text-ink-secondary">
+              <div className="flex items-center gap-2.5">
+                <Briefcase className="w-4 h-4 text-accent shrink-0" />
+                <span>{PROFILE_DATA.personal.title}, {PROFILE_DATA.personal.company}</span>
               </div>
-
-              <div className="space-y-3 text-xs">
-                <div>
-                  <div className="font-semibold text-zinc-200 flex items-center justify-between">
-                    <span>Nagarro</span>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.5 rounded">
-                      Current
-                    </span>
-                  </div>
-                  <div className="text-zinc-400 text-[11px] mt-0.5">
-                    Associate Staff Engineer · Jun 2022 – Present
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-zinc-800/50">
-                  <div className="font-semibold text-zinc-200">Josh Software Inc</div>
-                  <div className="text-zinc-400 text-[11px] mt-0.5">
-                    Software Engineer · Dec 2019 – Jun 2022
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-zinc-800/50">
-                  <div className="font-semibold text-zinc-200">ThinkQuotient Software</div>
-                  <div className="text-zinc-400 text-[11px] mt-0.5">
-                    Java Developer Intern · Mar 2019 – Dec 2019
-                  </div>
-                </div>
+              <div className="flex items-center gap-2.5">
+                <MapPin className="w-4 h-4 text-accent shrink-0" />
+                <span>{PROFILE_DATA.personal.location}</span>
               </div>
             </div>
+          </div>
+        </div>
 
-            {/* Education Card */}
-            <div className="p-4 rounded-xl bg-[#111113] border border-zinc-800/80 space-y-3">
-              <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
-                Education
-              </div>
+        {/* Right Editorial Content */}
+        <div className="lg:col-span-8">
+          <div className="space-y-5 text-[1.03rem] leading-[1.76] text-ink-secondary max-w-[66ch]">
+            {PROFILE_DATA.about.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={
+                  index === 0
+                    ? "first-letter:font-serif first-letter:text-[3.4rem] first-letter:leading-[0.82] first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-ink"
+                    : ""
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
 
-              <div className="space-y-3 text-xs">
-                <div>
-                  <div className="font-semibold text-zinc-200">
-                    Savitribai Phule Pune University
+          {/* Education Ledger */}
+          <div className="mt-14 pt-8 border-t border-rule">
+            <div className="flex items-center gap-2 kicker mb-6">
+              <GraduationCap className="w-3.5 h-3.5 text-accent" />
+              <span>Academic Background</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+              {PROFILE_DATA.about.education.map((edu) => (
+                <div key={edu.degree} className="border-t border-rule-strong pt-4">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="text-[15px] font-semibold text-ink">{edu.degree}</h3>
+                    <span className="font-mono text-[11px] text-ink-muted tabular-nums-strict shrink-0">
+                      {edu.year}
+                    </span>
                   </div>
-                  <div className="text-zinc-400 text-[11px] mt-0.5">
-                    B.E. Computer Engineering · Dec 2015
-                  </div>
-                  <div className="text-zinc-500 text-[10px] font-mono mt-0.5">
-                    Pune, Maharashtra
-                  </div>
+                  <p className="mt-1.5 text-sm text-ink-secondary">{edu.institution}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-ink-muted">{edu.location}</p>
                 </div>
-
-                <div className="pt-2 border-t border-zinc-800/50">
-                  <div className="font-semibold text-zinc-200">
-                    Nutan Maharashtra Institute of Eng. & Tech.
-                  </div>
-                  <div className="text-zinc-400 text-[11px] mt-0.5">
-                    Diploma Information Technology · Dec 2012
-                  </div>
-                  <div className="text-zinc-500 text-[10px] font-mono mt-0.5">
-                    Pune, Maharashtra
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

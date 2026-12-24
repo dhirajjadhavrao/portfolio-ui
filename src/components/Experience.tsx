@@ -1,65 +1,75 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
 import { PROFILE_DATA } from "../data/profile";
 
 export const Experience: React.FC = () => {
   return (
-    <section id="experience" className="py-16 md:py-20 border-t border-zinc-800/60">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
-        <div className="flex items-end justify-between mb-12">
-          <div className="space-y-2">
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
-              Experience
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Where I've worked
-            </h2>
-          </div>
-
-          <a
-            href={PROFILE_DATA.personal.resumePdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition-colors"
-          >
-            <span>View full resume</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+    <section id="experience" className="section-band">
+      <div className="editorial-container">
+        <div className="mb-14">
+          <p className="kicker">05 — Career Chronology</p>
+          <h2 className="section-heading mt-3">
+            Where I’ve worked.
+          </h2>
         </div>
 
-        {/* Jobs List */}
-        <div className="space-y-12">
-          {PROFILE_DATA.experience.map((job, idx) => (
-            <div
-              key={idx}
-              className="grid md:grid-cols-12 gap-6 items-start pt-8 first:pt-0 border-t border-zinc-800/40 first:border-none"
+        <div className="border-t border-rule-strong divide-y divide-rule">
+          {PROFILE_DATA.experience.map((job) => (
+            <article
+              key={`${job.company}-${job.period}`}
+              className="py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10"
             >
-              {/* Left Sub-Column (4 cols) */}
-              <div className="md:col-span-4 space-y-1">
-                <h3 className="font-bold text-base text-zinc-100">{job.company}</h3>
-                <div className="text-xs text-zinc-400">{job.role}</div>
-                <div className="text-xs text-zinc-500 font-mono">{job.period}</div>
-                {job.current && (
-                  <div className="pt-1">
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-800/50">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              {/* Left Period Column */}
+              <div className="lg:col-span-4">
+                <div className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink tabular-nums-strict flex items-center gap-2.5">
+                  <span>{job.period}</span>
+                  {job.current && (
+                    <span className="text-[10px] px-2 py-0.5 bg-accent text-accent-ink font-semibold">
                       Current
                     </span>
-                  </div>
+                  )}
+                </div>
+                <p className="mt-2 text-sm text-ink-muted">{job.location}</p>
+                {job.project && (
+                  <p className="mt-3 font-mono text-[11px] text-accent">
+                    Engagement: {job.project}
+                  </p>
                 )}
               </div>
 
-              {/* Right Sub-Column (8 cols): Bullet points with dashes */}
-              <div className="md:col-span-8 space-y-2 text-xs sm:text-[13px] leading-relaxed text-zinc-400">
-                {job.points.map((pt, i) => (
-                  <div key={i} className="flex items-start gap-2">
-                    <span className="text-zinc-600 select-none shrink-0">—</span>
-                    <span>{pt}</span>
-                  </div>
-                ))}
+              {/* Right Role & Impact Column */}
+              <div className="lg:col-span-8">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                  <h3 className="font-serif text-[2rem] leading-[1.08] tracking-[-0.015em] text-ink">
+                    {job.company}
+                  </h3>
+                  <span className="text-sm font-medium text-ink-secondary">
+                    {job.role}
+                  </span>
+                </div>
+
+                <ul className="mt-6 space-y-3.5 text-[15px] leading-[1.68] text-ink-secondary">
+                  {job.points.map((point, idx) => (
+                    <li key={idx} className="flex gap-3.5">
+                      <span
+                        className="font-mono text-[11px] text-accent mt-1.5 shrink-0 tabular-nums-strict"
+                        aria-hidden="true"
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 pt-5 border-t border-rule flex flex-wrap gap-x-5 gap-y-1.5">
+                  {job.tags.map((tag) => (
+                    <span key={tag} className="font-mono text-[11px] text-ink-muted">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

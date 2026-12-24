@@ -1,72 +1,85 @@
 import React from "react";
-import { ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowUpRight, Award } from "lucide-react";
 import { PROFILE_DATA } from "../data/profile";
 
 export const Writing: React.FC = () => {
   return (
-    <section id="writing" className="py-16 md:py-20 border-t border-zinc-800/60">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3">
-          <div className="space-y-2">
-            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
-              Writing
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Engineering Notes
+    <section id="writing" className="section-band">
+      <div className="editorial-container">
+        {/* Technical Writing */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-4">
+            <p className="kicker">07 — Writing & Credentials</p>
+            <h2 className="section-heading mt-3">
+              Engineering notes & certifications.
             </h2>
+            <p className="mt-4 text-sm leading-[1.65] text-ink-secondary max-w-[34ch]">
+              Published technical articles alongside continuous learning in Spring Boot 3 and AI-augmented engineering workflows.
+            </p>
           </div>
 
-          <p className="text-xs sm:text-sm text-zinc-500 max-w-sm sm:text-right font-normal">
-            Articles, tutorials, and practical notes on testing frameworks, Linux systems, and C++.
-          </p>
-        </div>
+          <div className="lg:col-span-8">
+            <p className="kicker mb-4">Published Articles</p>
+            <div className="border-t border-rule-strong divide-y divide-rule">
+              {PROFILE_DATA.articles.map((article) => (
+                <a
+                  key={article.url}
+                  href={article.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block py-6 hover:bg-surface/80 -mx-3 px-3 transition-colors"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                    <span>
+                      {article.publisher} · {article.date}
+                    </span>
+                    <span className="flex items-center gap-2 text-accent">
+                      <span>{article.category}</span>
+                      <span>·</span>
+                      <span>{article.readTime}</span>
+                    </span>
+                  </div>
 
-        {/* 4 Active Blog Cards Grid */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {PROFILE_DATA.articles.map((article, i) => (
-            <a
-              key={i}
-              href={article.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group rounded-xl bg-[#111113] border border-zinc-800/80 p-6 flex flex-col justify-between hover:border-zinc-700 hover:bg-[#141417] transition-all"
-            >
-              <div className="space-y-4">
-                {/* Meta Header */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-950/50 text-indigo-400 border border-indigo-800/40">
-                    {article.category}
-                  </span>
-                  <span className="text-[11px] font-mono text-zinc-500">
-                    {article.date} · {article.readTime}
-                  </span>
-                </div>
+                  <div className="mt-2.5 flex items-start justify-between gap-4">
+                    <h3 className="text-[1.15rem] sm:text-[1.28rem] font-semibold tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">
+                      {article.title}
+                    </h3>
+                    <ArrowUpRight className="w-4 h-4 shrink-0 mt-1 text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
 
-                {/* Title */}
-                <h3 className="font-bold text-base sm:text-lg text-zinc-100 group-hover:text-indigo-400 transition-colors flex items-start justify-between gap-2">
-                  <span>{article.title}</span>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-indigo-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
-                </h3>
+                  <p className="mt-2 text-[14px] leading-[1.65] text-ink-secondary max-w-[64ch]">
+                    {article.desc}
+                  </p>
+                </a>
+              ))}
+            </div>
 
-                {/* Description (2-3 lines) */}
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                  {article.desc}
-                </p>
+            {/* Certifications Ledger (previously hidden data in profile.ts) */}
+            <div className="mt-14 pt-8 border-t border-rule">
+              <div className="flex items-center gap-2 kicker mb-5">
+                <Award className="w-3.5 h-3.5 text-accent" />
+                <span>Certifications</span>
               </div>
-
-              {/* Card Footer */}
-              <div className="pt-5 mt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs text-zinc-500">
-                <span className="flex items-center gap-1.5 font-medium text-zinc-400">
-                  <BookOpen className="w-3.5 h-3.5 text-indigo-400/80" />
-                  {article.publisher}
-                </span>
-                <span className="text-indigo-400 font-medium group-hover:underline flex items-center gap-1 text-[11px]">
-                  Read Article ↗
-                </span>
+              <div className="border-t border-rule divide-y divide-rule">
+                {PROFILE_DATA.certifications.map((cert) => (
+                  <div
+                    key={cert.title}
+                    className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5"
+                  >
+                    <div>
+                      <h4 className="text-[14.5px] font-medium text-ink">
+                        {cert.title}
+                      </h4>
+                      <p className="text-xs text-ink-muted mt-0.5">{cert.issuer}</p>
+                    </div>
+                    <span className="font-mono text-[11px] text-ink-muted tabular-nums-strict shrink-0">
+                      {cert.date}
+                    </span>
+                  </div>
+                ))}
               </div>
-            </a>
-          ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
